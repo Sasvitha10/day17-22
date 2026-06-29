@@ -1,25 +1,15 @@
 import logo from './logo.svg';
 import './App.css';
-
-function App() {
+import App1 from './App1' ;
+import reactimg from './reactimages.png';
+  export const App=()=> {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <>  
+    <App1/>
+        <h1>Sasvitha S</h1>
+         <h1>Its almost time</h1>
+         <img src={reactimg}/> 
+   </>);
 }
 
-export default App;
+// export default App;

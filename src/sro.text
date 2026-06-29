@@ -1,0 +1,135 @@
+Problem 1 – SRP
+"You are building a LibraryManager class that handles book inventory, user registration,
+ and fine calculation. The code works but is hard to maintain. Refactor the design so 
+ each class has a single responsibility."
+
+=========================================================================================
+
+class LibraryManager
+{
+    void storebook()
+    {
+        System.out.println("book is stored");
+    }
+}
+class Registration
+{
+    void userregisteration()
+    {
+        System.out.println("Login successful");
+    }
+}
+class Fine
+{
+    void fineCalculation()
+    {
+        System.out.println("Fine calculated");
+    }
+}
+
+=========================================================================================
+
+Problem 2 – OCP
+"Your company introduces new types of discounts every festival season. The current
+ FestivalDiscount class uses if-else chains to handle each case. Redesign the system
+  so new discounts can be added without modifying existing code."
+
+Problem 3 – LSP
+"You have a Shape base class with a calculateArea() method. A Line subclass throws an 
+exception when calculateArea() is called. Redesign the hierarchy so all subclasses can 
+be substituted without breaking functionality."
+
+
+solution 2-OCP
+class discounts{
+    String display(int amt){
+        return "Discount amt:"+amt;
+    }
+}
+class  diwaliDiscount extends discounts{
+    @override
+    String display(int amt){
+        amt = amt-(amt8*0.5);
+        return "Divali discount"+ amt;
+    }
+}
+class newdiscount{
+    string func(Discount dis,int amt){
+        dis.display(amt);
+    }
+}
+
+solution 3-LSP
+class length{
+    void length(){
+        System.out.println("there exists a line");
+    }
+}
+interface area{
+    void area();
+}
+class line extends length{
+    public length(){
+    System.out.println("the length of the line");
+    }
+}
+class square implements area extends length{
+    public area(){
+        System.out.println("the area of the square");
+
+    }
+}
+
+
+"You created a SmartDevice interface with methods playMusic(), makeCall(), 
+and browseInternet(). A BasicPhone class implements it but throws exceptions 
+for unsupported features. Split the interface so classes only implement what they 
+actually support."
+
+class Music{
+    void playmusic(){
+        S.o.p("play music");
+    }
+}
+class call{
+    void makecall(){
+        s.o.p("call a person");
+    }
+}
+class internet{
+    void nrowseinternet(){
+        s.o.p("browse an image");
+    }
+}
+
+
+
+"Your OrderService directly depends on a MySQLDatabase class. Later, the team wants 
+to switch to PostgreSQL. Refactor the design so OrderService depends on an abstraction, 
+making database swaps easy.
+
+class database{
+    void run(){
+        s.o.p("this is the data base");
+    }
+}
+class mysql extends database{
+    void run(){
+        s.o.p("this is through sql);
+    }
+}
+class PostgreSQL extends databse{
+    void run(){
+        s.o.p("this is through postgresql");
+
+    }
+}
+class databsehandler{
+    databasebe db;
+    databsehandler(database db){
+        this.db=db;
+    }
+    void call(){
+        db.run;
+    }
+}
